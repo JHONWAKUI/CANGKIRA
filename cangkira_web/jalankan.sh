@@ -1,4 +1,5 @@
-
+#!/usr/bin/env bash
+# Menjalankan CANGKIRA mode lokal (SQLite, tanpa login). Buka http://localhost:8000
 set -e
 cd "$(dirname "$0")/engine"
 [ -d .venv ] || python3 -m venv .venv

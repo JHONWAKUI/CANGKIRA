@@ -13,7 +13,7 @@ WEB = Path(__file__).resolve().parents[1]
 KIT = WEB.parent / "bigdata_kit"
 LOG = KIT / "log_web"
 
-
+# id: (nama, keterangan, argumen python atau None untuk MapReduce, butuh pyspark, berkas keluaran)
 TUGAS = {
     "siapkan": ("Siapkan data", "Excel ke CSV dan JSONL", ["00_siapkan_data.py"], False, None),
     "mapreduce": ("MapReduce", "WordCount dan rata-rata bulanan", None, True, None),

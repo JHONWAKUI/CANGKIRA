@@ -1,3 +1,5 @@
+-- CANGKIRA · skema Supabase (PostgreSQL). Jalankan SEKALI di Supabase > SQL Editor > New query > Run.
+-- Aman dijalankan ulang (memakai IF NOT EXISTS).
 
 create table if not exists public.commodities (
   id text primary key, name text not null, group_name text not null);
@@ -6,7 +8,7 @@ create table if not exists public.prices (
   commodity_id text not null references public.commodities(id) on delete cascade,
   date date not null,
   price_rp integer check (price_rp is null or price_rp > 0),
-  primary key (commodity_id, date));                      
+  primary key (commodity_id, date));                       -- indeks unik commodity_id + date
 
 create table if not exists public.weather_daily (
   date date primary key, season text,
@@ -47,12 +49,12 @@ create table if not exists public.harvest_data (
 create table if not exists public.weather_monthly (
   date date primary key, year integer, month integer, rainy_days integer, rainfall_mm numeric, source_id text);
 
-
+-- Peran pengguna: admin (impor, latih model) atau pengurus (hanya melihat).
 create table if not exists public.profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   email text, role text not null default 'pengurus' check (role in ('admin', 'pengurus')));
 
-
+-- Setiap akun baru otomatis menjadi "pengurus".
 create or replace function public.buat_profil() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
@@ -62,7 +64,7 @@ end $$;
 drop trigger if exists saat_pengguna_baru on auth.users;
 create trigger saat_pengguna_baru after insert on auth.users for each row execute function public.buat_profil();
 
-
+-- Row Level Security: pengguna login boleh MEMBACA data; penulisan hanya lewat engine (koneksi server).
 do $$
 declare t text;
 begin
@@ -77,4 +79,5 @@ alter table public.profiles enable row level security;
 drop policy if exists profil_sendiri on public.profiles;
 create policy profil_sendiri on public.profiles for select to authenticated using (user_id = auth.uid());
 
-
+-- Setelah membuat akun di Authentication > Users, jadikan satu akun Admin data dengan:
+--   update public.profiles set role = 'admin' where email = 'email-anda@contoh.com';

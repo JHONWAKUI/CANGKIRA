@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tren",
+  "position": {
+    "x": 16,
+    "y": 256,
+    "z": 0,
+    "width": 820,
+    "height": 340,
+    "tabOrder": 2561
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "tanggal"
+                }
+              },
+              "queryRef": "harga.tanggal",
+              "nativeQueryRef": "tanggal"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "komoditas"
+                }
+              },
+              "queryRef": "harga.komoditas",
+              "nativeQueryRef": "komoditas"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "Rata-rata"
+                }
+              },
+              "queryRef": "harga.Rata-rata",
+              "nativeQueryRef": "Rata-rata"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tren harga'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

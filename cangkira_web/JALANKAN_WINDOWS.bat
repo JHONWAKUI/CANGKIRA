@@ -1,5 +1,5 @@
 @echo off
-rem 
+rem Menjalankan CANGKIRA mode lokal (SQLite, tanpa login). Buka http://localhost:8000
 cd /d "%~dp0engine"
 if not exist .venv python -m venv .venv
 call .venv\Scripts\activate

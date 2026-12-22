@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "ringkas",
+  "position": {
+    "x": 16,
+    "y": 612,
+    "z": 0,
+    "width": 1248,
+    "height": 272,
+    "tabOrder": 6121
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "komoditas"
+                }
+              },
+              "queryRef": "harga.komoditas",
+              "nativeQueryRef": "komoditas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "Terakhir"
+                }
+              },
+              "queryRef": "harga.Terakhir",
+              "nativeQueryRef": "Terakhir"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "Rata-rata"
+                }
+              },
+              "queryRef": "harga.Rata-rata",
+              "nativeQueryRef": "Rata-rata"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "Perubahan 4 minggu"
+                }
+              },
+              "queryRef": "harga.Perubahan 4 minggu",
+              "nativeQueryRef": "Perubahan 4 minggu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "Volatilitas"
+                }
+              },
+              "queryRef": "harga.Volatilitas",
+              "nativeQueryRef": "Volatilitas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "Hujan"
+                }
+              },
+              "queryRef": "harga.Hujan",
+              "nativeQueryRef": "Hujan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "Kemarau"
+                }
+              },
+              "queryRef": "harga.Kemarau",
+              "nativeQueryRef": "Kemarau"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ringkasan komoditas'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -16,12 +16,12 @@ sc = spark.sparkContext
 print("=" * 60, "\nMINGGU 5 - RDD dasar\n" + "=" * 60)
 baris = sc.textFile(str(DATA / "harga_long.csv"))
 judul = baris.first()
-isi = baris.filter(lambda b: b != judul)             
+isi = baris.filter(lambda b: b != judul)             # transformasi (malas/lazy)
 print("Jumlah partisi RDD      :", isi.getNumPartitions())
-print("Jumlah baris data       :", isi.count())     
+print("Jumlah baris data       :", isi.count())      # action -> pekerjaan baru dijalankan di sini
 print("Contoh 3 baris          :", isi.take(3))
 
-
+# map + filter: ambil (tanggal, komoditas, harga) yang hargnya ada
 def parse(b):
     t, k, h = b.split(",")
     return t, k, (float(h) if h.strip() not in ("", "-") else None)
@@ -30,16 +30,16 @@ tiga = isi.map(parse)
 berharga = tiga.filter(lambda r: r[2] is not None)
 print("Baris berharga          :", berharga.count())
 print("Harga tertinggi (reduce):", berharga.map(lambda r: r[2]).reduce(max))
-
+# flatMap: pecah tanggal menjadi bagian-bagiannya, hitung jumlah tahun unik
 tahun = isi.flatMap(lambda b: [b.split(",")[0][:4]]).distinct().collect()
 print("Tahun dalam data        :", sorted(tahun))
 
 print("\n" + "=" * 60, "\nMINGGU 6 - Paired RDD, cache, broadcast, accumulator\n" + "=" * 60)
 daftar_komoditas = sc.broadcast(["Bawang_Merah", "Bawang_Putih", "Cabai_Merah_Besar",
                                  "Cabai_Merah_Keriting", "Cabai_Rawit_Hijau", "Cabai_Rawit_Merah"])
-
-kosong = sc.accumulator(0)      
-rusak = sc.accumulator(0)      
+# Catatan: accumulator dalam transformasi dapat terhitung ganda bila RDD dihitung ulang (di sini aman: di-cache).
+kosong = sc.accumulator(0)      # cacah baris tanpa harga ("-" atau kosong)
+rusak = sc.accumulator(0)       # cacah baris dengan komoditas tidak dikenal
 
 
 def pasangan(b):
@@ -50,11 +50,11 @@ def pasangan(b):
     if h.strip() in ("", "-"):
         kosong.add(1)
         return []
-    return [((k, t[:7]), (float(h), 1))]   
+    return [((k, t[:7]), (float(h), 1))]   # (komoditas, bulan) -> (jumlah, n)
 
 
-pasang = isi.flatMap(pasangan).cache()     
-n_pasang = pasang.count()                   
+pasang = isi.flatMap(pasangan).cache()     # cache: dipakai dua kali di bawah
+n_pasang = pasang.count()                   # action pertama mengisi cache dan accumulator
 print("Baris berharga (pasangan):", n_pasang)
 print("Accumulator baris kosong  :", kosong.value, "| komoditas tak dikenal:", rusak.value)
 
@@ -79,7 +79,7 @@ print("Rata-rata 5 bulan termahal:")
 for k, v in sorted(hasil_reduce.items(), key=lambda kv: -kv[1])[:5]:
     print(f"  {k[0]:22s} {k[1]}  Rp{v:,.0f}")
 
-
+# nama komoditas dan jumlah hari berharga (reduceByKey sederhana)
 hari = berharga.map(lambda r: (r[1], 1)).reduceByKey(lambda a, b: a + b).sortByKey().collect()
 print("Hari berharga per komoditas:", hari)
 spark.stop()

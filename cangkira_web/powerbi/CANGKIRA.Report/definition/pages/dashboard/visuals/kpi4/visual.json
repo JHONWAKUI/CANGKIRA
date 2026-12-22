@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "kpi4",
+  "position": {
+    "x": 1020,
+    "y": 128,
+    "z": 0,
+    "width": 243,
+    "height": 112,
+    "tabOrder": 1382
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "Tertinggi"
+                }
+              },
+              "queryRef": "harga.Tertinggi",
+              "nativeQueryRef": "Tertinggi"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

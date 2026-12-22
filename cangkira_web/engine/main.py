@@ -38,7 +38,7 @@ async def header_aman(request, call_next):
     return r
 
 
-
+# ---------- penyimpanan data (Repository) ----------
 def simpan_impor(harga: pd.DataFrame, cuaca: pd.DataFrame, lap: dict, filename: str, oleh: str):
     kom = harga[["commodity_id", "name"]].drop_duplicates()
     db.run("INSERT INTO commodities (id, name, group_name) VALUES (:id, :name, :g) "
@@ -218,7 +218,7 @@ def riwayat_impor(u=Depends(pengguna)):
                 "FROM import_history ORDER BY id DESC LIMIT 50")
 
 
-
+# ---------- dashboard dan eksplorasi ----------
 def _minggu(h):
     return h.resample("W").mean().ffill()
 
@@ -481,7 +481,7 @@ def laporan_pdf(rid: int, u=Depends(pengguna)):
                     headers={"Content-Disposition": f'attachment; filename="prakiraan_{x["commodity_id"]}_{rid}.pdf"'})
 
 
-
+# ---------- web (mode lokal) ----------
 _web = ROOT / "web"
 if _web.exists():
     app.mount("/", StaticFiles(directory=_web, html=True), name="web")

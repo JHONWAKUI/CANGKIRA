@@ -8,7 +8,7 @@ import Master from "./pages/Master";
 import Eksplorasi from "./pages/Eksplorasi";
 import Analisis from "./pages/Analisis";
 import Statistik from "./pages/Statistik";
-import DataStudio, { TAUTAN_STUDIO } from "./pages/DataStudio";
+import PowerBI, { TAUTAN_POWERBI } from "./pages/PowerBI";
 import Cuaca from "./pages/Cuaca";
 import Prakiraan from "./pages/Prakiraan";
 import Poc from "./pages/Poc";
@@ -112,7 +112,7 @@ export default function App() {
         <div className="brand"><img src="/ikon.svg" width="34" height="34" alt="" /><b>CANG<i>KIRA</i></b></div>
         {MENU.map(g => { const it = g.items.filter(x => admin || !x.a); return it.length ? (
           <div key={g.g}><div className="grp">{g.g}</div>{it.map(x => <button key={x.id} className={"nav" + (tab === x.id ? " on" : "")} onClick={() => pilih(x.id)}><Icon n={x.i} />{x.t}</button>)}</div>) : null; })}
-        <button className="nav" onClick={() => window.open(TAUTAN_STUDIO, "_blank", "noopener")}><Icon n="trend" />Data Studio ↗</button>
+        <button className="nav" onClick={() => window.open(TAUTAN_POWERBI, "_blank", "noopener")}><Icon n="trend" />Power BI ↗</button>
         <div className="spacer" />
         <div className="who">{saya?.email}<br /><span className="chip warn" style={{ marginTop: 4 }}>{admin ? "Admin data" : "Pengurus"}</span></div>
         {wajib && <button className="nav" onClick={keluar}><Icon n="x" />Keluar</button>}
@@ -125,7 +125,7 @@ export default function App() {
         </header>
         <div className="page" key={tab}>
           {st?.usang && <Aviso>Data harga terakhir {st.sampai}. Tambahkan data terbaru sebelum dipakai mengambil keputusan.</Aviso>}
-          {tab === "dashboard" && <><Dashboard kom={kom} /><DataStudio /></>}
+          {tab === "dashboard" && <><Dashboard kom={kom} /><PowerBI /></>}
           {tab === "impor" && <ImportPage onSelesai={async () => setSt(await api<Status>("/status"))} />}
           {tab === "master" && <Master kom={kom} onUbah={muatKom} />}
           {tab === "analisis" && <Analisis />}

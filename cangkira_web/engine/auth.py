@@ -9,7 +9,7 @@ import db
 
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "")
-
+# online selalu wajib login (tanpa SUPABASE_URL semua akses ditolak, bukan terbuka)
 LOKAL = not db.ONLINE
 if os.getenv("DEPLOY") == "1" and LOKAL and not (os.getenv("SANDI_ADMIN") and os.getenv("SANDI_PENGURUS")):
     raise RuntimeError("Server online: isi SANDI_ADMIN dan SANDI_PENGURUS, atau DATABASE_URL Supabase.")

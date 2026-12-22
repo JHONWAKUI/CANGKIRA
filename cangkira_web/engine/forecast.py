@@ -7,9 +7,9 @@ import pandas as pd
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.linear_model import Ridge
 
-H = 12                      
-UJI = 52                    
-LANGKAH = 4                 
+H = 12                      # horizon maksimum (minggu)
+UJI = 52                    # panjang periode uji mundur (minggu)
+LANGKAH = 4                 # titik uji digeser tiap 4 minggu
 MODEL = {"gabungan": "Gabungan (Naive + Ridge + GBT)", "naive": "Naive (harga terakhir)",
          "ridge": "Ridge Regression", "gbt": "Gradient-Boosted Trees"}
 
@@ -85,7 +85,7 @@ def jalankan(tanggal, harga, model="gabungan", horizon=12, langkah=LANGKAH):
         raise ValueError("Butuh minimal 110 minggu data untuk prakiraan.")
     err, metrik, titik = uji_mundur(y, tgl, langkah=langkah)
     p = ramal_semua(y, tgl, n)[model][:horizon]
-    
+    # rentang 80%: persentil 10 dan 90 galat uji mundur model Gabungan (perkiraan kasar)
     hasil = []
     for h in range(horizon):
         lo = float(p[h] / (1 - np.quantile(err[h], .1)))

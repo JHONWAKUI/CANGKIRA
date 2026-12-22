@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "banding",
+  "position": {
+    "x": 852,
+    "y": 256,
+    "z": 0,
+    "width": 412,
+    "height": 340,
+    "tabOrder": 2645
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "komoditas"
+                }
+              },
+              "queryRef": "harga.komoditas",
+              "nativeQueryRef": "komoditas"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "harga"
+                    }
+                  },
+                  "Property": "Rata-rata"
+                }
+              },
+              "queryRef": "harga.Rata-rata",
+              "nativeQueryRef": "Rata-rata"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rata-rata per komoditas'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
