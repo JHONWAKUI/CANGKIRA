@@ -3,6 +3,7 @@ __pycache__/
 *.db
 .env
 node_modules/
-engine/web/
 .pytest_cache/
+cangkira_web/engine/web/
+cangkira_web/docs/
 bigdata_kit/log_web/
