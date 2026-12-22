@@ -302,9 +302,9 @@ pytest tests
 
 | Nama | NIM | Peran |
 |---|---|---|
-| _(isi nama)_ | _(isi NIM)_ | _(isi peran)_ |
+| _Muh Farkhan Baidlowi_ | _-_ | _-_ |
 
-**Dosen pengampu:** _(isi nama dosen)_
+**Dosen pengampu:** _-_
 
 ---
 
