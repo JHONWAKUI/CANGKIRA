@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.db
+.env
+node_modules/
+**/engine/web/
+.pytest_cache/
+bigdata_kit/log_web/
+/docs/
+/README.md

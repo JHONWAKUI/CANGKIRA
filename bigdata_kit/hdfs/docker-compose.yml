@@ -1,0 +1,76 @@
+# Lingkungan praktikum Big Data CANGKIRA (satu laptop, satu node).
+# STATUS: sintaks YAML divalidasi, tetapi BELUM dijalankan di Docker (tidak ada daemon Docker di lingkungan pembuat kit).
+# Jalankan:  docker compose up -d      Hentikan: docker compose down
+# Web UI   : HDFS http://localhost:9870 | YARN http://localhost:8088 | Spark (saat aplikasi jalan) http://localhost:4040
+# Perlu RAM bebas sekitar 6 GB. Jalankan hanya layanan yang dibutuhkan, mis.  docker compose up -d namenode datanode
+name: cangkira-bigdata
+
+x-hadoop: &hadoop
+  image: apache/hadoop:3.3.6
+  env_file: [./hadoop.env]
+
+services:
+  # ---- Hadoop: HDFS + YARN (minggu 1-4) ----
+  namenode:
+    <<: *hadoop
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports: ["9870:9870"]
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+    volumes: ["../data_bigdata:/data:ro", "../mapreduce:/mr", "./:/hdfs:ro"]
+  datanode:
+    <<: *hadoop
+    command: ["hdfs", "datanode"]
+    depends_on: [namenode]
+  resourcemanager:
+    <<: *hadoop
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    ports: ["8088:8088"]
+    depends_on: [namenode]
+  nodemanager:
+    <<: *hadoop
+    command: ["yarn", "nodemanager"]
+    depends_on: [resourcemanager]
+
+  # ---- Spark (minggu 5-7, 11-14): dipakai lewat `docker compose run --rm spark ...` ----
+  spark:
+    image: apache/spark:3.5.3
+    command: ["sleep", "infinity"]
+    working_dir: /kit
+    volumes: ["..:/kit"]
+    ports: ["4040:4040"]
+    profiles: ["spark"]
+
+  # ---- Kafka 3.9 + ZooKeeper (minggu 11-12; RPS menyebut "Setup Kafka & Zookeeper") ----
+  # cp-kafka 7.9.x memuat Apache Kafka 3.9. Alternatif tanpa ZooKeeper (KRaft) ada di README.
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.9.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    profiles: ["kafka"]
+  kafka:
+    image: confluentinc/cp-kafka:7.9.0
+    depends_on: [zookeeper]
+    ports: ["9092:9092"]
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:29092,EXTERNAL://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:29092,EXTERNAL://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    profiles: ["kafka"]
+
+  # ---- MongoDB (minggu 9-10, 15) ----
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: ["mongo_data:/data/db", "../mongodb:/skrip:ro"]
+    profiles: ["mongo"]
+
+volumes:
+  mongo_data:

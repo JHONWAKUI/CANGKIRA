@@ -1,0 +1,215 @@
+{
+  "4_minggu": {
+    "per_komoditas": {
+      "Bawang_Merah": {
+        "komoditas": "Bawang_Merah",
+        "mape_naive": 3.5,
+        "mae_naive": 1469.0,
+        "rmse_naive": 2993.0,
+        "mape_ridge": 4.3,
+        "mae_ridge": 1828.0,
+        "rmse_ridge": 2517.0,
+        "mape_gbt": 11.5,
+        "mae_gbt": 4886.0,
+        "rmse_gbt": 6671.0,
+        "mape_gabungan": 6.1,
+        "mae_gabungan": 2572.0,
+        "rmse_gabungan": 3530.0
+      },
+      "Bawang_Putih": {
+        "komoditas": "Bawang_Putih",
+        "mape_naive": 0.5,
+        "mae_naive": 213.0,
+        "rmse_naive": 324.0,
+        "mape_ridge": 0.7,
+        "mae_ridge": 290.0,
+        "rmse_ridge": 350.0,
+        "mape_gbt": 1.0,
+        "mae_gbt": 409.0,
+        "rmse_gbt": 534.0,
+        "mape_gabungan": 0.5,
+        "mae_gabungan": 223.0,
+        "rmse_gabungan": 327.0
+      },
+      "Cabai_Merah_Besar": {
+        "komoditas": "Cabai_Merah_Besar",
+        "mape_naive": 12.2,
+        "mae_naive": 6709.0,
+        "rmse_naive": 8597.0,
+        "mape_ridge": 10.3,
+        "mae_ridge": 5537.0,
+        "rmse_ridge": 7019.0,
+        "mape_gbt": 12.7,
+        "mae_gbt": 6799.0,
+        "rmse_gbt": 8333.0,
+        "mape_gabungan": 11.7,
+        "mae_gabungan": 6302.0,
+        "rmse_gabungan": 7818.0
+      },
+      "Cabai_Merah_Keriting": {
+        "komoditas": "Cabai_Merah_Keriting",
+        "mape_naive": 7.8,
+        "mae_naive": 3316.0,
+        "rmse_naive": 4293.0,
+        "mape_ridge": 4.7,
+        "mae_ridge": 2030.0,
+        "rmse_ridge": 2965.0,
+        "mape_gbt": 9.3,
+        "mae_gbt": 3795.0,
+        "rmse_gbt": 4577.0,
+        "mape_gabungan": 5.4,
+        "mae_gabungan": 2134.0,
+        "rmse_gabungan": 2805.0
+      },
+      "Cabai_Rawit_Hijau": {
+        "komoditas": "Cabai_Rawit_Hijau",
+        "mape_naive": 6.9,
+        "mae_naive": 3244.0,
+        "rmse_naive": 4699.0,
+        "mape_ridge": 9.2,
+        "mae_ridge": 4714.0,
+        "rmse_ridge": 6085.0,
+        "mape_gbt": 12.5,
+        "mae_gbt": 6427.0,
+        "rmse_gbt": 8329.0,
+        "mape_gabungan": 9.3,
+        "mae_gabungan": 4687.0,
+        "rmse_gabungan": 6129.0
+      },
+      "Cabai_Rawit_Merah": {
+        "komoditas": "Cabai_Rawit_Merah",
+        "mape_naive": 20.3,
+        "mae_naive": 13489.0,
+        "rmse_naive": 19712.0,
+        "mape_ridge": 19.7,
+        "mae_ridge": 12454.0,
+        "rmse_ridge": 16879.0,
+        "mape_gbt": 20.0,
+        "mae_gbt": 11425.0,
+        "rmse_gbt": 14603.0,
+        "mape_gabungan": 19.1,
+        "mae_gabungan": 11793.0,
+        "rmse_gabungan": 16451.0
+      }
+    },
+    "rata_rata_6_komoditas_mape": {
+      "naive": 8.5,
+      "ridge": 8.2,
+      "gbt": 11.2,
+      "gabungan": 8.7
+    }
+  },
+  "12_minggu": {
+    "per_komoditas": {
+      "Bawang_Merah": {
+        "komoditas": "Bawang_Merah",
+        "mape_naive": 9.3,
+        "mae_naive": 3899.0,
+        "rmse_naive": 5522.0,
+        "mape_ridge": 9.8,
+        "mae_ridge": 4292.0,
+        "rmse_ridge": 5461.0,
+        "mape_gbt": 17.5,
+        "mae_gbt": 7539.0,
+        "rmse_gbt": 8953.0,
+        "mape_gabungan": 10.3,
+        "mae_gabungan": 4339.0,
+        "rmse_gabungan": 5179.0
+      },
+      "Bawang_Putih": {
+        "komoditas": "Bawang_Putih",
+        "mape_naive": 2.4,
+        "mae_naive": 954.0,
+        "rmse_naive": 1591.0,
+        "mape_ridge": 2.6,
+        "mae_ridge": 1064.0,
+        "rmse_ridge": 1630.0,
+        "mape_gbt": 3.9,
+        "mae_gbt": 1571.0,
+        "rmse_gbt": 2292.0,
+        "mape_gabungan": 2.7,
+        "mae_gabungan": 1082.0,
+        "rmse_gabungan": 1714.0
+      },
+      "Cabai_Merah_Besar": {
+        "komoditas": "Cabai_Merah_Besar",
+        "mape_naive": 13.6,
+        "mae_naive": 7483.0,
+        "rmse_naive": 9769.0,
+        "mape_ridge": 18.5,
+        "mae_ridge": 9503.0,
+        "rmse_ridge": 12967.0,
+        "mape_gbt": 26.4,
+        "mae_gbt": 13442.0,
+        "rmse_gbt": 19480.0,
+        "mape_gabungan": 16.0,
+        "mae_gabungan": 8275.0,
+        "rmse_gabungan": 10727.0
+      },
+      "Cabai_Merah_Keriting": {
+        "komoditas": "Cabai_Merah_Keriting",
+        "mape_naive": 15.8,
+        "mae_naive": 6925.0,
+        "rmse_naive": 9023.0,
+        "mape_ridge": 24.6,
+        "mae_ridge": 10802.0,
+        "rmse_ridge": 16182.0,
+        "mape_gbt": 19.7,
+        "mae_gbt": 8692.0,
+        "rmse_gbt": 13902.0,
+        "mape_gabungan": 10.8,
+        "mae_gabungan": 5010.0,
+        "rmse_gabungan": 8083.0
+      },
+      "Cabai_Rawit_Hijau": {
+        "komoditas": "Cabai_Rawit_Hijau",
+        "mape_naive": 15.1,
+        "mae_naive": 8943.0,
+        "rmse_naive": 16034.0,
+        "mape_ridge": 17.8,
+        "mae_ridge": 10206.0,
+        "rmse_ridge": 14130.0,
+        "mape_gbt": 21.1,
+        "mae_gbt": 12050.0,
+        "rmse_gbt": 16827.0,
+        "mape_gabungan": 15.7,
+        "mae_gabungan": 9295.0,
+        "rmse_gabungan": 14706.0
+      },
+      "Cabai_Rawit_Merah": {
+        "komoditas": "Cabai_Rawit_Merah",
+        "mape_naive": 29.1,
+        "mae_naive": 20460.0,
+        "rmse_naive": 26458.0,
+        "mape_ridge": 26.2,
+        "mae_ridge": 18039.0,
+        "rmse_ridge": 22725.0,
+        "mape_gbt": 26.5,
+        "mae_gbt": 17530.0,
+        "rmse_gbt": 22184.0,
+        "mape_gabungan": 23.8,
+        "mae_gabungan": 16833.0,
+        "rmse_gabungan": 22325.0
+      }
+    },
+    "rata_rata_6_komoditas_mape": {
+      "naive": 14.2,
+      "ridge": 16.6,
+      "gbt": 19.2,
+      "gabungan": 13.2
+    }
+  },
+  "catatan": {
+    "origin": [
+      149,
+      161,
+      173,
+      185
+    ],
+    "jumlah_minggu": 201,
+    "langkah": 12,
+    "lama_detik": 1255,
+    "spark": "3.5.3",
+    "pembanding_sklearn_pipeline_py": "lihat README; angka sklearn dijalankan terpisah"
+  }
+}

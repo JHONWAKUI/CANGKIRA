@@ -1,0 +1,2 @@
+prices: 8400 dokumen | weather: 1400 dokumen | model_runs ditambah: 0
+Hitung di database -> prices: 8400 weather: 1400

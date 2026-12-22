@@ -1,0 +1,230 @@
+{
+  "model_run": {
+    "run_id": "e2e-20261222-123715",
+    "created_at": "2026-12-22T12:37:15",
+    "sumber": "CSV data_bigdata/harga_long.csv",
+    "baris_masukan": 8400,
+    "minggu": 201,
+    "data_sampai": "2026-11-01",
+    "engine": "spark-mllib 3.5.3",
+    "horizon": 4
+  },
+  "forecasts": [
+    {
+      "commodity_id": "Bawang_Merah",
+      "horizon": 1,
+      "target_date": "2026-11-08",
+      "base_price": 37500,
+      "ridge": 37834,
+      "gbt": 37952,
+      "yhat": 37762
+    },
+    {
+      "commodity_id": "Bawang_Putih",
+      "horizon": 1,
+      "target_date": "2026-11-08",
+      "base_price": 43250,
+      "ridge": 43336,
+      "gbt": 43278,
+      "yhat": 43288
+    },
+    {
+      "commodity_id": "Cabai_Merah_Besar",
+      "horizon": 1,
+      "target_date": "2026-11-08",
+      "base_price": 58000,
+      "ridge": 59120,
+      "gbt": 55169,
+      "yhat": 57430
+    },
+    {
+      "commodity_id": "Cabai_Merah_Keriting",
+      "horizon": 1,
+      "target_date": "2026-11-08",
+      "base_price": 55750,
+      "ridge": 56132,
+      "gbt": 55155,
+      "yhat": 55679
+    },
+    {
+      "commodity_id": "Cabai_Rawit_Hijau",
+      "horizon": 1,
+      "target_date": "2026-11-08",
+      "base_price": 56000,
+      "ridge": 57841,
+      "gbt": 58175,
+      "yhat": 57339
+    },
+    {
+      "commodity_id": "Cabai_Rawit_Merah",
+      "horizon": 1,
+      "target_date": "2026-11-08",
+      "base_price": 65250,
+      "ridge": 65467,
+      "gbt": 62216,
+      "yhat": 64311
+    },
+    {
+      "commodity_id": "Bawang_Merah",
+      "horizon": 2,
+      "target_date": "2026-11-15",
+      "base_price": 37500,
+      "ridge": 38314,
+      "gbt": 38284,
+      "yhat": 38033
+    },
+    {
+      "commodity_id": "Bawang_Putih",
+      "horizon": 2,
+      "target_date": "2026-11-15",
+      "base_price": 43250,
+      "ridge": 43445,
+      "gbt": 43166,
+      "yhat": 43287
+    },
+    {
+      "commodity_id": "Cabai_Merah_Besar",
+      "horizon": 2,
+      "target_date": "2026-11-15",
+      "base_price": 58000,
+      "ridge": 59908,
+      "gbt": 66039,
+      "yhat": 61316
+    },
+    {
+      "commodity_id": "Cabai_Merah_Keriting",
+      "horizon": 2,
+      "target_date": "2026-11-15",
+      "base_price": 55750,
+      "ridge": 58029,
+      "gbt": 60037,
+      "yhat": 57939
+    },
+    {
+      "commodity_id": "Cabai_Rawit_Hijau",
+      "horizon": 2,
+      "target_date": "2026-11-15",
+      "base_price": 56000,
+      "ridge": 59801,
+      "gbt": 58070,
+      "yhat": 57957
+    },
+    {
+      "commodity_id": "Cabai_Rawit_Merah",
+      "horizon": 2,
+      "target_date": "2026-11-15",
+      "base_price": 65250,
+      "ridge": 68619,
+      "gbt": 61946,
+      "yhat": 65272
+    },
+    {
+      "commodity_id": "Bawang_Merah",
+      "horizon": 3,
+      "target_date": "2026-11-22",
+      "base_price": 37500,
+      "ridge": 38880,
+      "gbt": 37902,
+      "yhat": 38094
+    },
+    {
+      "commodity_id": "Bawang_Putih",
+      "horizon": 3,
+      "target_date": "2026-11-22",
+      "base_price": 43250,
+      "ridge": 43574,
+      "gbt": 43252,
+      "yhat": 43359
+    },
+    {
+      "commodity_id": "Cabai_Merah_Besar",
+      "horizon": 3,
+      "target_date": "2026-11-22",
+      "base_price": 58000,
+      "ridge": 61415,
+      "gbt": 67518,
+      "yhat": 62311
+    },
+    {
+      "commodity_id": "Cabai_Merah_Keriting",
+      "horizon": 3,
+      "target_date": "2026-11-22",
+      "base_price": 55750,
+      "ridge": 60542,
+      "gbt": 53084,
+      "yhat": 56459
+    },
+    {
+      "commodity_id": "Cabai_Rawit_Hijau",
+      "horizon": 3,
+      "target_date": "2026-11-22",
+      "base_price": 56000,
+      "ridge": 62035,
+      "gbt": 62391,
+      "yhat": 60142
+    },
+    {
+      "commodity_id": "Cabai_Rawit_Merah",
+      "horizon": 3,
+      "target_date": "2026-11-22",
+      "base_price": 65250,
+      "ridge": 72677,
+      "gbt": 64814,
+      "yhat": 67581
+    },
+    {
+      "commodity_id": "Bawang_Merah",
+      "horizon": 4,
+      "target_date": "2026-11-29",
+      "base_price": 37500,
+      "ridge": 39516,
+      "gbt": 41740,
+      "yhat": 39585
+    },
+    {
+      "commodity_id": "Bawang_Putih",
+      "horizon": 4,
+      "target_date": "2026-11-29",
+      "base_price": 43250,
+      "ridge": 43718,
+      "gbt": 43066,
+      "yhat": 43345
+    },
+    {
+      "commodity_id": "Cabai_Merah_Besar",
+      "horizon": 4,
+      "target_date": "2026-11-29",
+      "base_price": 58000,
+      "ridge": 62808,
+      "gbt": 81243,
+      "yhat": 67350
+    },
+    {
+      "commodity_id": "Cabai_Merah_Keriting",
+      "horizon": 4,
+      "target_date": "2026-11-29",
+      "base_price": 55750,
+      "ridge": 64476,
+      "gbt": 59012,
+      "yhat": 59746
+    },
+    {
+      "commodity_id": "Cabai_Rawit_Hijau",
+      "horizon": 4,
+      "target_date": "2026-11-29",
+      "base_price": 56000,
+      "ridge": 64392,
+      "gbt": 68245,
+      "yhat": 62879
+    },
+    {
+      "commodity_id": "Cabai_Rawit_Merah",
+      "horizon": 4,
+      "target_date": "2026-11-29",
+      "base_price": 65250,
+      "ridge": 77565,
+      "gbt": 82479,
+      "yhat": 75098
+    }
+  ]
+}

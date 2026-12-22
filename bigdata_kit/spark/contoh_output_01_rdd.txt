@@ -1,0 +1,26 @@
+============================================================ 
+MINGGU 5 - RDD dasar
+============================================================
+Jumlah partisi RDD      : 1
+Jumlah baris data       : 8400
+Contoh 3 baris          : ['2023-01-01,Bawang_Merah,', '2023-01-02,Bawang_Merah,31250', '2023-01-03,Bawang_Merah,31250']
+Baris berharga          : 5982
+Harga tertinggi (reduce): 112500.0
+Tahun dalam data        : ['2023', '2024', '2025', '2026']
+
+============================================================ 
+MINGGU 6 - Paired RDD, cache, broadcast, accumulator
+============================================================
+Baris berharga (pasangan): 5982
+Accumulator baris kosong  : 2418 | komoditas tak dikenal: 0
+Rata-rata per (komoditas,bulan): 276 kunci; reduceByKey == groupByKey: True
+Waktu reduceByKey 0.32s | groupByKey 0.32s (data kecil, selisih tidak bermakna;
+  pada data besar reduceByKey menggabungkan di sisi map sehingga shuffle jauh lebih kecil).
+Contoh: [(('Bawang_Merah', '2023-01'), 34659.09090909091), (('Bawang_Merah', '2023-02'), 41225.0), (('Bawang_Merah', '2023-03'), 36260.86956521739)]
+Rata-rata 5 bulan termahal:
+  Cabai_Rawit_Merah      2026-03  Rp95,023
+  Cabai_Rawit_Merah      2025-03  Rp86,131
+  Cabai_Merah_Besar      2024-02  Rp85,476
+  Cabai_Rawit_Merah      2026-02  Rp84,962
+  Cabai_Merah_Besar      2023-12  Rp84,474
+Hari berharga per komoditas: [('Bawang_Merah', 997), ('Bawang_Putih', 997), ('Cabai_Merah_Besar', 997), ('Cabai_Merah_Keriting', 997), ('Cabai_Rawit_Hijau', 997), ('Cabai_Rawit_Merah', 997)]

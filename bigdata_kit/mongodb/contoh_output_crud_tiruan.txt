@@ -1,0 +1,9 @@
+insert_many   : 3
+find_filter   : [{'date': '2026-10-30', 'price_rp': 63750}, {'date': '2026-10-29', 'price_rp': 64000}]
+jumlah_awal   : 4
+update_one    : 1
+update_many   : 2
+agregasi      : {'Bawang_Merah': 37750.0, 'Cabai_Rawit_Merah': 63875.0}
+delete_one    : 1
+delete_many   : 2
+sisa          : 1

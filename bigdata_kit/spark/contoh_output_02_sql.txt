@@ -1,0 +1,74 @@
+root
+ |-- tanggal: date (nullable = true)
+ |-- komoditas: string (nullable = true)
+ |-- harga_rp: double (nullable = true)
+
+
+--- DataFrame API: select/filter/groupBy/agg ---
++--------------------+----+-------+-------+--------+
+|komoditas           |hari|rata2  |min    |maks    |
++--------------------+----+-------+-------+--------+
+|Bawang_Merah        |997 |38259.0|24500.0|57500.0 |
+|Bawang_Putih        |997 |41249.0|27250.0|48750.0 |
+|Cabai_Merah_Besar   |997 |48454.0|23750.0|88750.0 |
+|Cabai_Merah_Keriting|997 |42415.0|17000.0|85000.0 |
+|Cabai_Rawit_Hijau   |997 |46130.0|25000.0|75000.0 |
+|Cabai_Rawit_Merah   |997 |52423.0|23750.0|112500.0|
++--------------------+----+-------+-------+--------+
+
+--- Q1 (SQL murni + join cuaca): rata-rata harga hujan vs kemarau ---
++--------------------+-------+----+-------+
+|komoditas           |musim  |hari|rata2  |
++--------------------+-------+----+-------+
+|Bawang_Merah        |Hujan  |620 |39285.0|
+|Bawang_Merah        |Kemarau|377 |36572.0|
+|Bawang_Putih        |Hujan  |620 |41119.0|
+|Bawang_Putih        |Kemarau|377 |41463.0|
+|Cabai_Merah_Besar   |Hujan  |620 |52079.0|
+|Cabai_Merah_Besar   |Kemarau|377 |42493.0|
+|Cabai_Merah_Keriting|Hujan  |620 |46577.0|
+|Cabai_Merah_Keriting|Kemarau|377 |35570.0|
+|Cabai_Rawit_Hijau   |Hujan  |620 |49237.0|
+|Cabai_Rawit_Hijau   |Kemarau|377 |41022.0|
+|Cabai_Rawit_Merah   |Hujan  |620 |56846.0|
+|Cabai_Rawit_Merah   |Kemarau|377 |45149.0|
++--------------------+-------+----+-------+
+
+--- Q2: volatilitas (simpangan baku log-return mingguan) ---
++--------------------+-----------+--------+
+|komoditas           |volatilitas|n_minggu|
++--------------------+-----------+--------+
+|Bawang_Merah        |0.061      |200     |
+|Bawang_Putih        |0.026      |200     |
+|Cabai_Merah_Besar   |0.101      |200     |
+|Cabai_Merah_Keriting|0.13       |200     |
+|Cabai_Rawit_Hijau   |0.083      |200     |
+|Cabai_Rawit_Merah   |0.153      |200     |
++--------------------+-----------+--------+
+
+--- Q3: rata-rata harga per bulan kalender (semua tahun) ---
++--------------------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+|komoditas           |1      |2      |3      |4      |5      |6      |7      |8      |9      |10     |11     |12     |
++--------------------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+|Bawang_Merah        |38581.0|38191.0|39874.0|42991.0|42138.0|43197.0|38678.0|34580.0|32350.0|32497.0|35917.0|40059.0|
+|Bawang_Putih        |39317.0|39981.0|41147.0|41820.0|42160.0|41612.0|42992.0|41356.0|40815.0|41206.0|40825.0|41656.0|
+|Cabai_Merah_Besar   |57164.0|58198.0|54733.0|45971.0|46315.0|47082.0|41200.0|39126.0|39124.0|45353.0|48536.0|63027.0|
+|Cabai_Merah_Keriting|49969.0|51738.0|47555.0|42721.0|38037.0|36550.0|32939.0|34305.0|37259.0|43111.0|45742.0|53418.0|
+|Cabai_Rawit_Hijau   |55986.0|56926.0|56874.0|49651.0|40635.0|42321.0|44614.0|39606.0|36747.0|37092.0|40560.0|53633.0|
+|Cabai_Rawit_Merah   |57571.0|66494.0|75730.0|55951.0|43253.0|44941.0|44089.0|42672.0|40809.0|47908.0|49516.0|63246.0|
++--------------------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
+
+--- Q4: korelasi curah hujan bulanan vs harga rata-rata bulanan ---
++--------------------+--------------+-------+
+|komoditas           |korelasi_hujan|n_bulan|
++--------------------+--------------+-------+
+|Bawang_Merah        |0.171         |46     |
+|Bawang_Putih        |-0.013        |46     |
+|Cabai_Merah_Besar   |0.328         |46     |
+|Cabai_Merah_Keriting|0.335         |46     |
+|Cabai_Rawit_Hijau   |0.262         |46     |
+|Cabai_Rawit_Merah   |0.168         |46     |
++--------------------+--------------+-------+
+
+Parquet tersimpan di /tmp/sim/bigdata_kit/spark/hasil_parquet -> ['mingguan', 'q1_musim', 'q2_volatilitas', 'q3_bulanan', 'q4_korelasi_hujan']
+Verifikasi baca ulang Parquet q2: 6 baris
