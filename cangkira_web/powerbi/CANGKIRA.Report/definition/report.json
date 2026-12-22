@@ -17,6 +17,11 @@
           "name": "cangkira.json",
           "path": "cangkira.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "logo.png",
+          "path": "logo.png",
+          "type": "Image"
         }
       ]
     }

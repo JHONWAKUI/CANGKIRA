@@ -64,6 +64,13 @@
             "expression": "harga[tanggal] - WEEKDAY(harga[tanggal], 2) + 7",
             "formatString": "dd/MM/yyyy",
             "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "bulan",
+            "dataType": "dateTime",
+            "formatString": "MMM yy",
+            "expression": "DATE(YEAR('harga'[tanggal]), MONTH('harga'[tanggal]), 1)"
           }
         ],
         "measures": [

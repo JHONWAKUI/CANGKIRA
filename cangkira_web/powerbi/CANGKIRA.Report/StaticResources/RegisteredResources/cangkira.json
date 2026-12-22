@@ -1,31 +1,31 @@
 {
   "name": "CANGKIRA",
   "dataColors": [
-    "#5A8A72",
-    "#D6A865",
-    "#6AA6A4",
-    "#CF8A76",
-    "#9389BD",
-    "#7D9CC0"
+    "#1F6F50",
+    "#D9982E",
+    "#23888E",
+    "#C4553F",
+    "#6E5AA8",
+    "#3A6EA5"
   ],
   "background": "#FFFFFF",
   "foreground": "#14231A",
-  "tableAccent": "#5A8A72",
+  "tableAccent": "#1F6F50",
   "textClasses": {
     "label": {
       "fontFace": "Segoe UI",
       "color": "#14231A"
     },
     "title": {
-      "fontFace": "Segoe UI",
+      "fontFace": "Segoe UI Semibold",
       "color": "#14231A"
     },
     "callout": {
-      "fontFace": "Segoe UI",
+      "fontFace": "Segoe UI Bold",
       "color": "#14231A"
     },
     "header": {
-      "fontFace": "Segoe UI",
+      "fontFace": "Segoe UI Semibold",
       "color": "#14231A"
     }
   },
@@ -36,7 +36,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F5F3ED"
+                "color": "#F3F5F1"
               }
             },
             "transparency": 0
@@ -62,7 +62,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#E5E1D6"
+                "color": "#E3E8E2"
               }
             },
             "radius": 16

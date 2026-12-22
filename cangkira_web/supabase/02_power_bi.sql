@@ -1,5 +1,4 @@
--- Jalankan SEKALI di SQL Editor Supabase. Ganti kata sandi di bawah sebelum menjalankan.
--- Skema "laporan" tidak dibuka lewat API Supabase; akun power_bi hanya bisa membaca tabel ini.
+
 create schema if not exists laporan;
 create or replace view laporan.harga as
 select p.date::date as tanggal, c.name as komoditas, p.price_rp as harga_rp,
