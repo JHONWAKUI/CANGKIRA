@@ -95,3 +95,11 @@ td.sig{background:color-mix(in srgb,var(--accent) 30%,transparent);font-weight:7
 .tumpuk tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px;border-bottom:1px solid #8883}
 .tumpuk td{display:block;border:0;padding:0;text-align:left;white-space:normal}.tumpuk td:first-child{flex-basis:100%}
 .tumpuk td:last-child{margin-left:auto}.tumpuk button{min-height:40px}}
+
+/* Tampilan ringkas desktop: di zoom browser 100% terlihat seperti 75% */
+:root{--z:1}
+@media(min-width:901px){:root{--z:.75}html{zoom:.75}}
+.shell,.login{min-height:calc(100vh / var(--z))}
+.side{height:calc(100vh / var(--z))}
+.modal{max-height:calc(92vh / var(--z))}
+.masuk{margin-top:calc(9vh / var(--z))}
