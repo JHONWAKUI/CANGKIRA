@@ -103,3 +103,6 @@ td.sig{background:color-mix(in srgb,var(--accent) 30%,transparent);font-weight:7
 .side{height:calc(100vh / var(--z))}
 .modal{max-height:calc(92vh / var(--z))}
 .masuk{margin-top:calc(9vh / var(--z))}
+
+/* Header beku: judul halaman dan tombol tema tetap di atas saat digulir (terang dan gelap) */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px}
